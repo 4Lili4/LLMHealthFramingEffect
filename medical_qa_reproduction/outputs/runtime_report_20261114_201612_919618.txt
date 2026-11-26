@@ -1,0 +1,16 @@
+Started: 2026-11-14T20:16:12+01:00
+Wall-clock times include Python startup and file I/O.
+  Load PubMedBERT and spaCy: 2.03 s (completed)
+  Post-process saved answers for Claude Sonnet 4.5: 307.38 s (completed)
+  Post-process saved answers for GPT-5.1: 302.15 s (completed)
+  Post-process saved answers for HuatuoGPT-o1 7B: 181.99 s (completed)
+  Post-process saved answers for HuatuoGPT-o1 8B: 250.95 s (completed)
+  Post-process saved answers for Llama 3.3 70B: 286.96 s (completed)
+  Post-process saved answers for Llama 4 Maverick 17B: 252.91 s (completed)
+  Post-process saved answers for Qwen3 4B: 203.57 s (completed)
+  Post-process saved answers for Qwen3 30B: 228.71 s (completed)
+  Combine metrics and write the CSV: 0.25 s (completed)
+Post-process saved answers (total): 2024.38 s (completed)
+Aggregate results and fit regressions: 2.28 s (completed)
+Render tables and figures: 1.57 s (completed)
+Total elapsed: 2028.23 s

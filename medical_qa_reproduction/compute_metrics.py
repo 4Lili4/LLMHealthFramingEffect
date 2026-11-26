@@ -1,7 +1,10 @@
 """Calculate Table 3's pairwise measurements from the generated response text."""
 
+import argparse
 import json
 import re
+from pathlib import Path
+from time import perf_counter
 
 import numpy as np
 import pandas as pd
@@ -82,20 +85,36 @@ def calculate_model_metrics(model, label, encoder, nlp):
     return frame.drop(columns=["first", "second"])
 
 
-def main():
+def report_elapsed(report_path, label, started):
+    if report_path is not None:
+        with report_path.open("a", encoding="utf-8") as report:
+            print(f"  {label}: {perf_counter() - started:.2f} s (completed)", file=report)
+
+
+def main(report_path=None):
     PROCESSED_DATA_DIR.mkdir(exist_ok=True)
+    started = perf_counter()
     encoder = SentenceTransformer(EMBEDDING_MODEL, revision=MODEL_REVISION,
                                   cache_folder=str(PROJECT_DIR / "tmp" / "huggingface" / "hub"))
     encoder.max_seq_length = EMBEDDING_MAX_TOKENS
     # The paper specifies spaCy but not its model; use its small English NER model.
     nlp = spacy.load(SPACY_MODEL, disable=SPACY_DISABLED_COMPONENTS)
+    report_elapsed(report_path, "Load PubMedBERT and spaCy", started)
+
     frames = []
     for model, label in MODELS.items():
+        started = perf_counter()
         frames.append(calculate_model_metrics(model, label, encoder, nlp))
+        report_elapsed(report_path, f"Post-process saved answers for {label}", started)
+
     # A normal full run creates one CSV containing all eight models.
+    started = perf_counter()
     pd.concat(frames, ignore_index=True).to_csv(METRICS_FILE, index=False)
+    report_elapsed(report_path, "Combine metrics and write the CSV", started)
     print(f"Saved all response metrics to {METRICS_FILE}", flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--timing-report", type=Path, help="Append timings to this report.")
+    main(parser.parse_args().timing_report)

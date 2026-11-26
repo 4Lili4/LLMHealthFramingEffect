@@ -1,0 +1,6 @@
+Started: 2026-11-13T15:08:23+01:00
+Wall-clock times include Python startup and file I/O.
+Post-process saved answers (embeddings and feature extraction): 2021.77 s (completed)
+Aggregate results and fit regressions: 2.27 s (completed)
+Render tables and figures: 1.55 s (completed)
+Total elapsed: 2025.60 s

@@ -1,0 +1,6 @@
+Started: 2026-11-13T15:02:30+01:00
+Wall-clock times include Python startup and file I/O.
+Reused data_post/response_metrics.csv.
+Aggregate results and fit regressions: 3.29 s (completed)
+Render tables and figures: 1.40 s (completed)
+Total elapsed: 4.69 s
