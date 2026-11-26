@@ -54,11 +54,12 @@ model and analysis settings are at the beginning of reproduce.py.
 
 Run completion
 --------------
-All eight models are now complete. The previously calculated six models were
-retained, and only the two missing Qwen models were calculated. All 94,208 pairs
-are combined in data_post/response_metrics.csv; the code produces and uses only
-this one processed CSV. The old part files are retired.
+The full timed run on November 14, 2026 recalculated all eight models.
+All 94,208 pairs are stored in data_post/response_metrics.csv.
 
-reproduce.py calculates tables and regressions; plot.py draws the saved results.
-All final tables and figures in outputs/ have been refreshed for the independently
-calculated metrics and the current rounding, matching, and clustering settings.
+run_timed.py records timings for analysis and plotting. With --full,
+it also recalculates the response metrics and records model loading,
+each model's post-processing, and CSV writing separately.
+
+The complete run took 33 minutes 48.23 seconds. Its report is saved as
+outputs/runtime_report_20261114_201612_919618.txt.

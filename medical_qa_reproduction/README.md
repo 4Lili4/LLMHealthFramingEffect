@@ -8,13 +8,12 @@ analysis choices listed in [not_replicated.txt](not_replicated.txt).
 
 ## Completed run
 
-All eight models are complete: 94,208 technical response pairs in the single
-`data_post/response_metrics.csv`. The six previously completed models were
-retained; only the two missing Qwen models were calculated to finish this run.
-The old part files are no longer used or stored in this project.
+The full timed run recalculated all eight models,
+producing 94,208 response pairs in data_post/response_metrics.csv.
 
-The code creates and reads one CSV. Final calculations and plots were rerun
-from that combined data, and the rendered table and figures were inspected.
+The run recorded separate timings for model loading, each model's
+post-processing, CSV writing, statistical analysis, and plotting.
+Total wall-clock time was 33 minutes 48.23 seconds.
 
 ## Run
 
